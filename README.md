@@ -73,3 +73,19 @@ export default defineConfig([
 ])
 
 ```
+![alt text](/docs/image.png)
+verification de enviroment aant debut
+
+![alt text](/docs/image-1.png)
+creation de proect avec npm create
+
+![alt text](/docs/image-2.png)
+
+supression de fichers de demo
+
+![alt text](/docs/image-3.png)
+
+creation de repo git and premier push
+
+![alt text](image.png)
+page fonctionnel avec mock taches
