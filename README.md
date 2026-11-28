@@ -89,3 +89,6 @@ creation de repo git and premier push
 
 ![alt text](image.png)
 page fonctionnel avec mock taches
+
+
+![alt text](/docs/image.png)
