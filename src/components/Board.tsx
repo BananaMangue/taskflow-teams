@@ -1,47 +1,58 @@
 import { useState } from 'react';
-import type { Task, TaskDraft, TaskStatus } from '../api/types';
+import { createTask, deleteTask, updateTaskStatus } from '../api/tasksApi';
+import type { TaskDraft, TaskStatus } from '../api/types';
 import { STATUSES, STATUS_LABELS } from '../data/labels';
-import { filterByTitle, nextTaskId } from '../utils/tasks';
+import { useDebounce } from '../hooks/useDebounce';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useTasks } from '../hooks/useTasks';
 import { Column } from './Column';
+import { ErrorMessage } from './ErrorMessage';
 import { SearchBar } from './SearchBar';
 import { TaskCard } from './TaskCard';
 import { TaskForm } from './TaskForm';
 import { TaskStats } from './TaskStats';
 
 interface BoardProps {
-  initialTasks: Task[];
+  projectId: number;
 }
 
-const PROJECT_ID = 1;
-
-export function Board({ initialTasks }: BoardProps) {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+export function Board({ projectId }: BoardProps) {
   const [query, setQuery] = useState('');
+  const [actionError, setActionError] = useState<string | null>(null);
 
-  // Derived values: recomputed on each render, never stored in state
-  const visibleTasks = filterByTitle(tasks, query);
+  const debouncedQuery = useDebounce(query.trim(), 300);
+  const { tasks, isLoading, error, reload } = useTasks(projectId, { q: debouncedQuery });
+
+  useDocumentTitle(`TaskFlow Teams (${tasks.length})`);
+
+  async function runAction(action: () => Promise<unknown>) {
+    setActionError(null);
+    try {
+      await action();
+      reload();
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Action impossible.');
+    }
+  }
 
   function handleCreateTask(draft: TaskDraft) {
-    const createdAt = new Date().toISOString();
-    setTasks((prev) => [
-      {
+    void runAction(() =>
+      createTask({
         ...draft,
-        id: nextTaskId(prev),
-        projectId: PROJECT_ID,
+        projectId,
         status: 'TODO',
         assigneeId: null,
-        createdAt,
-      },
-      ...prev,
-    ]);
+        createdAt: new Date().toISOString(),
+      }),
+    );
   }
 
   function handleStatusChange(id: number, status: TaskStatus) {
-    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status } : t)));
+    void runAction(() => updateTaskStatus(id, status));
   }
 
   function handleDeleteTask(id: number) {
-    setTasks((prev) => prev.filter((t) => t.id !== id));
+    void runAction(() => deleteTask(id));
   }
 
   return (
@@ -49,23 +60,34 @@ export function Board({ initialTasks }: BoardProps) {
       <TaskStats tasks={tasks} />
       <TaskForm onCreate={handleCreateTask} />
       <SearchBar value={query} onSearchChange={setQuery} />
-      <div className="grid gap-4 md:grid-cols-3">
-        {STATUSES.map((status) => {
-          const columnTasks = visibleTasks.filter((t) => t.status === status);
-          return (
-            <Column key={status} title={STATUS_LABELS[status]} count={columnTasks.length}>
-              {columnTasks.map((task) => (
-                <TaskCard
-                  key={task.id}
-                  task={task}
-                  onStatusChange={handleStatusChange}
-                  onDelete={handleDeleteTask}
-                />
-              ))}
-            </Column>
-          );
-        })}
-      </div>
+
+      {actionError && (
+        <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">
+          {actionError}
+        </p>
+      )}
+
+      {error && <ErrorMessage message={error} onRetry={reload} />}
+      {!error && isLoading && <p className="text-sm text-slate-500">Chargement des tâches…</p>}
+      {!error && !isLoading && (
+        <div className="grid gap-4 md:grid-cols-3">
+          {STATUSES.map((status) => {
+            const columnTasks = tasks.filter((t) => t.status === status);
+            return (
+              <Column key={status} title={STATUS_LABELS[status]} count={columnTasks.length}>
+                {columnTasks.map((task) => (
+                  <TaskCard
+                    key={task.id}
+                    task={task}
+                    onStatusChange={handleStatusChange}
+                    onDelete={handleDeleteTask}
+                  />
+                ))}
+              </Column>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

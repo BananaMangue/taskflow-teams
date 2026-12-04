@@ -29,6 +29,3 @@ export function computeStats(tasks: Task[], today: string = todayISO()): TaskSta
   return { total, done, progress, overdue };
 }
 
-export function nextTaskId(tasks: Task[]): number {
-  return tasks.reduce((max, t) => Math.max(max, t.id), 0) + 1;
-}

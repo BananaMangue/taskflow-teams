@@ -1,0 +1,45 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "name": "Projet 1",
+      "description": "",
+      "ownerId": 1
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "title": "Maquette de la page de login",
+      "description": "Formulaire email / mot de passe.",
+      "status": "DOING",
+      "priority": "HIGH",
+      "assigneeId": null,
+      "dueDate": "2026-11-10",
+      "createdAt": "2026-11-01T09:00:00Z"
+    },
+    {
+      "id": 3,
+      "projectId": 1,
+      "title": "Créer le projet Vite",
+      "description": "Template react-ts.",
+      "status": "DONE",
+      "priority": "LOW",
+      "assigneeId": null,
+      "dueDate": "2026-11-05",
+      "createdAt": "2026-11-01T07:30:00Z"
+    },
+    {
+      "title": "wwww",
+      "description": "wdwd",
+      "priority": "MEDIUM",
+      "dueDate": null,
+      "projectId": 1,
+      "status": "TODO",
+      "assigneeId": null,
+      "createdAt": "2026-12-04T20:29:51.546Z",
+      "id": 4
+    }
+  ]
+}

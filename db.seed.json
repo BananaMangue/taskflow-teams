@@ -1,0 +1,9 @@
+{
+  "projects": [{ "id": 1, "name": "Projet 1", "description": "", "ownerId": 1 }],
+  "tasks": [
+    { "id": 1, "projectId": 1, "title": "Maquette de la page de login", "description": "Formulaire email / mot de passe.", "status": "TODO", "priority": "HIGH", "assigneeId": null, "dueDate": "2026-11-10", "createdAt": "2026-11-01T09:00:00Z" },
+    { "id": 2, "projectId": 1, "title": "Composant Board", "description": "Trois colonnes.", "status": "DOING", "priority": "MEDIUM", "assigneeId": null, "dueDate": null, "createdAt": "2026-11-04T08:15:00Z" },
+    { "id": 3, "projectId": 1, "title": "Créer le projet Vite", "description": "Template react-ts.", "status": "DONE", "priority": "LOW", "assigneeId": null, "dueDate": "2026-11-05", "createdAt": "2026-11-01T07:30:00Z" }
+  ]
+}
+//note that i ddnt find the one priveded b the course so a gen was used

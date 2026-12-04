@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import type { FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';import type { FormEvent } from 'react';
 import type { TaskDraft } from '../api/types';
 import { PRIORITIES, PRIORITY_LABELS, isPriority } from '../data/labels';
 import { todayISO } from '../utils/tasks';
@@ -20,9 +19,14 @@ const EMPTY_VALUES: TaskFormValues = {
 export function TaskForm({ onCreate }: TaskFormProps) {
   const [values, setValues] = useState<TaskFormValues>(EMPTY_VALUES);
   const [submitted, setSubmitted] = useState(false);
-
   const errors = validateTaskForm(values);
   const hasErrors = Object.keys(errors).length > 0;
+
+  const titleRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    titleRef.current?.focus();
+  }, []);
 
   function updateField<K extends keyof TaskFormValues>(key: K, value: TaskFormValues[K]) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -41,6 +45,7 @@ export function TaskForm({ onCreate }: TaskFormProps) {
     });
     setValues(EMPTY_VALUES);
     setSubmitted(false);
+    titleRef.current?.focus();
   }
 
   return (
@@ -52,6 +57,7 @@ export function TaskForm({ onCreate }: TaskFormProps) {
       <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
         Titre
         <input
+          ref={titleRef}
           type="text"
           value={values.title}
           onChange={(e) => updateField('title', e.target.value)}

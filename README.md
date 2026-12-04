@@ -92,3 +92,7 @@ page fonctionnel avec mock taches
 
 
 ![alt text](/docs/image.png)
+
+
+
+![alt text](image.png)  j3
