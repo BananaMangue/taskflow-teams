@@ -1,45 +1,36 @@
 {
+  "users": [
+    { "id": 1, "name": "Awa Ndiaye", "email": "awa@taskflow.test" },
+    { "id": 2, "name": "Moussa Diop", "email": "moussa@taskflow.test" },
+    { "id": 3, "name": "Fatou Sall", "email": "fatou@taskflow.test" }
+  ],
   "projects": [
-    {
-      "id": 1,
-      "name": "Projet 1",
-      "description": "",
-      "ownerId": 1
-    }
+    { "id": 1, "name": "Lancement TaskFlow", "description": "Préparer la version 1 de l'application.", "ownerId": 1 },
+    { "id": 2, "name": "Site web ISI", "description": "Refonte du site de la promotion.", "ownerId": 2 }
+  ],
+  "memberships": [
+    { "id": 1, "projectId": 1, "userId": 1, "role": "OWNER" },
+    { "id": 2, "projectId": 1, "userId": 2, "role": "MEMBER" },
+    { "id": 3, "projectId": 1, "userId": 3, "role": "MEMBER" },
+    { "id": 4, "projectId": 2, "userId": 1, "role": "MEMBER" },
+    { "id": 5, "projectId": 2, "userId": 2, "role": "OWNER" }
   ],
   "tasks": [
-    {
-      "id": 1,
-      "projectId": 1,
-      "title": "Maquette de la page de login",
-      "description": "Formulaire email / mot de passe.",
-      "status": "DOING",
-      "priority": "HIGH",
-      "assigneeId": null,
-      "dueDate": "2026-11-10",
-      "createdAt": "2026-11-01T09:00:00Z"
-    },
-    {
-      "id": 3,
-      "projectId": 1,
-      "title": "Créer le projet Vite",
-      "description": "Template react-ts.",
-      "status": "DONE",
-      "priority": "LOW",
-      "assigneeId": null,
-      "dueDate": "2026-11-05",
-      "createdAt": "2026-11-01T07:30:00Z"
-    },
-    {
-      "title": "wwww",
-      "description": "wdwd",
-      "priority": "MEDIUM",
-      "dueDate": null,
-      "projectId": 1,
-      "status": "TODO",
-      "assigneeId": null,
-      "createdAt": "2026-12-04T20:29:51.546Z",
-      "id": 4
-    }
+    { "id": 1, "projectId": 1, "title": "Maquette de la page de login", "description": "Dessiner le formulaire email / mot de passe.", "status": "TODO", "priority": "HIGH", "assigneeId": 1, "dueDate": "2026-11-10", "createdAt": "2026-11-01T09:00:00Z" },
+    { "id": 2, "projectId": 1, "title": "Définir le contrat d'API", "description": "Lister les routes et les codes de retour.", "status": "TODO", "priority": "MEDIUM", "assigneeId": 2, "dueDate": "2026-12-20", "createdAt": "2026-11-02T10:30:00Z" },
+    { "id": 3, "projectId": 1, "title": "Rédiger le README", "description": "Installation et comptes de test.", "status": "TODO", "priority": "LOW", "assigneeId": null, "dueDate": null, "createdAt": "2026-11-03T14:00:00Z" },
+    { "id": 4, "projectId": 1, "title": "Composant Board", "description": "Trois colonnes avec compteurs.", "status": "DOING", "priority": "HIGH", "assigneeId": 1, "dueDate": "2026-11-18", "createdAt": "2026-11-04T08:15:00Z" },
+    { "id": 5, "projectId": 1, "title": "Badge de priorité", "description": "Couleurs LOW / MEDIUM / HIGH.", "status": "DOING", "priority": "MEDIUM", "assigneeId": 3, "dueDate": "2026-12-30", "createdAt": "2026-11-05T11:45:00Z" },
+    { "id": 6, "projectId": 1, "title": "Configurer Tailwind v4", "description": "Plugin Vite et import CSS.", "status": "DOING", "priority": "LOW", "assigneeId": 2, "dueDate": "2026-12-28", "createdAt": "2026-11-06T16:20:00Z" },
+    { "id": 7, "projectId": 1, "title": "Initialiser le dépôt Git", "description": "Premier commit poussé.", "status": "DONE", "priority": "MEDIUM", "assigneeId": 1, "dueDate": "2026-11-08", "createdAt": "2026-11-01T08:00:00Z" },
+    { "id": 8, "projectId": 1, "title": "Créer le projet Vite", "description": "Template react-ts.", "status": "DONE", "priority": "LOW", "assigneeId": 2, "dueDate": "2026-11-05", "createdAt": "2026-11-01T07:30:00Z" },
+    { "id": 9, "projectId": 2, "title": "Choisir la charte graphique", "description": "Couleurs et typographie.", "status": "TODO", "priority": "MEDIUM", "assigneeId": 2, "dueDate": "2026-12-15", "createdAt": "2026-11-10T09:00:00Z" },
+    { "id": 10, "projectId": 2, "title": "Écrire les pages statiques", "description": "Accueil, filières, contact.", "status": "DOING", "priority": "HIGH", "assigneeId": 1, "dueDate": null, "createdAt": "2026-11-12T13:00:00Z" }
+  ],
+  "comments": [
+    { "id": 1, "taskId": 4, "userId": 2, "body": "Pense à gérer l'état vide de chaque colonne.", "createdAt": "2026-11-05T09:10:00Z" },
+    { "id": 2, "taskId": 4, "userId": 1, "body": "C'est fait, le compteur affiche 0.", "createdAt": "2026-11-05T15:42:00Z" },
+    { "id": 3, "taskId": 4, "userId": 3, "body": "Je teste sur mobile demain.", "createdAt": "2026-11-06T08:30:00Z" },
+    { "id": 4, "taskId": 1, "userId": 3, "body": "On part sur un formulaire très simple.", "createdAt": "2026-11-02T11:00:00Z" }
   ]
 }

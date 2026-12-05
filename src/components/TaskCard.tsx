@@ -2,14 +2,15 @@ import type { Task, TaskStatus } from '../api/types';
 import { STATUSES, STATUS_LABELS, isTaskStatus } from '../data/labels';
 import { isOverdue } from '../utils/tasks';
 import { PriorityBadge } from './PriorityBadge';
+import { Link, useLocation } from 'react-router';
 
 interface TaskCardProps {
   task: Task;
   onStatusChange: (id: number, status: TaskStatus) => void;
   onDelete: (id: number) => void;
 }
-
 export function TaskCard({ task, onStatusChange, onDelete }: TaskCardProps) {
+  const { search } = useLocation();
   function handleDeleteClick() {
     if (window.confirm(`Supprimer la tâche « ${task.title} » ?`)) {
       onDelete(task.id);
@@ -19,8 +20,12 @@ export function TaskCard({ task, onStatusChange, onDelete }: TaskCardProps) {
   return (
     <article className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-medium text-slate-900">{task.title}</h3>
-        <PriorityBadge priority={task.priority} />
+          <h3 className="font-medium text-slate-900">
+            <Link to={{ pathname: `tasks/${task.id}`, search }} className="hover:underline">
+              {task.title}
+            </Link>
+          </h3>
+          <PriorityBadge priority={task.priority} />
       </div>
       <p className="mt-1 text-sm text-slate-600">{task.description}</p>
       <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">

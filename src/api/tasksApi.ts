@@ -32,3 +32,7 @@ export function updateTaskStatus(id: number, status: TaskStatus): Promise<Task> 
 export async function deleteTask(id: number): Promise<void> {
   await http<unknown>(`/tasks/${id}`, { method: 'DELETE' });
 }
+
+export function fetchTask(id: number, signal?: AbortSignal): Promise<Task> {
+  return http<Task>(`/tasks/${id}`, { signal });
+}

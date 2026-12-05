@@ -1,4 +1,4 @@
-import type { Priority, TaskStatus } from '../api/types';
+import type { Priority, Role, TaskStatus } from '../api/types';
 
 export const STATUSES: TaskStatus[] = ['TODO', 'DOING', 'DONE'];
 
@@ -23,3 +23,8 @@ export function isTaskStatus(value: string): value is TaskStatus {
 export function isPriority(value: string): value is Priority {
   return PRIORITIES.some((p) => p === value);
 }
+
+export const ROLE_LABELS: Record<Role, string> = {
+  OWNER: 'Propriétaire',
+  MEMBER: 'Membre',
+};

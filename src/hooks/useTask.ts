@@ -3,7 +3,8 @@ import { isAbortError } from '../api/http';
 import { fetchTasks } from '../api/tasksApi';
 import type { TaskFilters } from '../api/tasksApi';
 import type { Task } from '../api/types';
-
+import { fetchTask } from '../api/tasksApi';
+import { useAsync } from './useAsync';
 interface UseTasksResult {
   tasks: Task[];
   isLoading: boolean;
@@ -16,7 +17,10 @@ interface FetchResult {
   tasks: Task[];
   error: string | null;
 }
-
+export function useTask(taskId: number) {
+  const load = useCallback((signal: AbortSignal) => fetchTask(taskId, signal), [taskId]);
+  return useAsync(load);
+}
 export function useTasks(projectId: number, filters: TaskFilters = {}): UseTasksResult {
   const { q, status } = filters;
   const [result, setResult] = useState<FetchResult | null>(null);

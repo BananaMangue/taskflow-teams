@@ -1,13 +1,15 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { createTask, deleteTask, updateTaskStatus } from '../api/tasksApi';
 import type { TaskDraft, TaskStatus } from '../api/types';
-import { STATUSES, STATUS_LABELS } from '../data/labels';
+import { STATUSES, STATUS_LABELS, isTaskStatus } from '../data/labels';
 import { useDebounce } from '../hooks/useDebounce';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useTasks } from '../hooks/useTasks';
+import { useTasks } from '../hooks/useTask';
 import { Column } from './Column';
 import { ErrorMessage } from './ErrorMessage';
 import { SearchBar } from './SearchBar';
+import { StatusFilter } from './StatusFilter';
 import { TaskCard } from './TaskCard';
 import { TaskForm } from './TaskForm';
 import { TaskStats } from './TaskStats';
@@ -17,13 +19,33 @@ interface BoardProps {
 }
 
 export function Board({ projectId }: BoardProps) {
-  const [query, setQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
   const [actionError, setActionError] = useState<string | null>(null);
 
+  // Filters live in the URL: it is the single source of truth
+  const query = searchParams.get('q') ?? '';
+  const rawStatus = searchParams.get('status') ?? '';
+  const statusFilter = isTaskStatus(rawStatus) ? rawStatus : undefined;
+
   const debouncedQuery = useDebounce(query.trim(), 300);
-  const { tasks, isLoading, error, reload } = useTasks(projectId, { q: debouncedQuery });
+  const { tasks, isLoading, error, reload } = useTasks(projectId, {
+    q: debouncedQuery,
+    status: statusFilter,
+  });
 
   useDocumentTitle(`TaskFlow Teams (${tasks.length})`);
+
+  function updateParam(key: 'q' | 'status', value: string) {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value === '') next.delete(key);
+        else next.set(key, value);
+        return next;
+      },
+      { replace: key === 'q' },
+    );
+  }
 
   async function runAction(action: () => Promise<unknown>) {
     setActionError(null);
@@ -55,11 +77,17 @@ export function Board({ projectId }: BoardProps) {
     void runAction(() => deleteTask(id));
   }
 
+  const visibleStatuses = statusFilter ? [statusFilter] : STATUSES;
+  const gridClass = statusFilter ? 'md:grid-cols-1' : 'md:grid-cols-3';
+
   return (
     <div className="flex flex-col gap-6">
       <TaskStats tasks={tasks} />
       <TaskForm onCreate={handleCreateTask} />
-      <SearchBar value={query} onSearchChange={setQuery} />
+      <div className="flex flex-col gap-3">
+        <SearchBar value={query} onSearchChange={(value) => updateParam('q', value)} />
+        <StatusFilter value={statusFilter} onStatusChange={(s) => updateParam('status', s ?? '')} />
+      </div>
 
       {actionError && (
         <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">
@@ -70,8 +98,8 @@ export function Board({ projectId }: BoardProps) {
       {error && <ErrorMessage message={error} onRetry={reload} />}
       {!error && isLoading && <p className="text-sm text-slate-500">Chargement des tâches…</p>}
       {!error && !isLoading && (
-        <div className="grid gap-4 md:grid-cols-3">
-          {STATUSES.map((status) => {
+        <div className={`grid gap-4 ${gridClass}`}>
+          {visibleStatuses.map((status) => {
             const columnTasks = tasks.filter((t) => t.status === status);
             return (
               <Column key={status} title={STATUS_LABELS[status]} count={columnTasks.length}>
