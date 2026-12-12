@@ -1,8 +1,8 @@
 {
   "users": [
-    { "id": 1, "name": "Awa Ndiaye", "email": "awa@taskflow.test" },
-    { "id": 2, "name": "Moussa Diop", "email": "moussa@taskflow.test" },
-    { "id": 3, "name": "Fatou Sall", "email": "fatou@taskflow.test" }
+    { "id": 1, "name": "Awa Ndiaye", "email": "awa@taskflow.test", "password": "$2b$10$zOA0685IsuAtCSfcUQuqGO4.CDc6tfZMqpsNKPUWT0lMRz2JvJVwi" },
+    { "id": 2, "name": "Moussa Diop", "email": "moussa@taskflow.test", "password": "$2b$10$UWI4xRAo/FdsSzUuBXMQKezG6N86q2dephfJ7n5.NYB1xt0HbaRZm" },
+    { "id": 3, "name": "Fatou Sall", "email": "fatou@taskflow.test", "password": "$2b$10$JusAppg7221AZTRizeeuLuWexe4v0HcsDaLC9WRK.AO/RWYfEsRa2" }
   ],
   "projects": [
     { "id": 1, "name": "Lancement TaskFlow", "description": "Préparer la version 1 de l'application.", "ownerId": 1 },

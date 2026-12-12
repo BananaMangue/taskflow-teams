@@ -6,10 +6,14 @@ import { Link, useLocation } from 'react-router';
 
 interface TaskCardProps {
   task: Task;
+  canDelete: boolean;
   onStatusChange: (id: number, status: TaskStatus) => void;
   onDelete: (id: number) => void;
 }
-export function TaskCard({ task, onStatusChange, onDelete }: TaskCardProps) {
+
+
+
+export function TaskCard({ task, canDelete, onStatusChange, onDelete }: TaskCardProps) {
   const { search } = useLocation();
   function handleDeleteClick() {
     if (window.confirm(`Supprimer la tâche « ${task.title} » ?`)) {
@@ -52,6 +56,7 @@ export function TaskCard({ task, onStatusChange, onDelete }: TaskCardProps) {
             </option>
           ))}
         </select>
+       {canDelete && (
         <button
           type="button"
           onClick={handleDeleteClick}
@@ -59,6 +64,7 @@ export function TaskCard({ task, onStatusChange, onDelete }: TaskCardProps) {
         >
           Supprimer
         </button>
+      )}
       </div>
     </article>
   );

@@ -95,6 +95,10 @@ page fonctionnel avec mock taches
 
 
 
-![alt text](image.png)  j3
+![alt text](/docs/j3.png.png)  j3
 
-![alt text](image.png)  j4
+![alt text](/docs/j4.png.png)  j4
+
+![alt text](/docs/j5.png.png) 
+![alt text](/docs/j5-2.pngpng)
+J5

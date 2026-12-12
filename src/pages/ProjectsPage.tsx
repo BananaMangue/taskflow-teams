@@ -3,13 +3,11 @@ import { ErrorMessage } from '../components/ErrorMessage';
 import { ROLE_LABELS } from '../data/labels';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useMemberships } from '../hooks/useMemberships';
-
-const CURRENT_USER_ID = 1; // in J5 this comes from the logged-in user
-
+import { useCurrentUser } from '../auth/useAuth';
 export function ProjectsPage() {
   useDocumentTitle('Projets – TaskFlow Teams');
-  const { data: memberships, isLoading, error, reload } = useMemberships(CURRENT_USER_ID);
-
+  const user = useCurrentUser();
+  const { data: memberships, isLoading, error, reload } = useMemberships(user.id);
   if (isLoading) return <p className="text-sm text-slate-500">Chargement des projets…</p>;
   if (error) return <ErrorMessage message={error.message} onRetry={reload} />;
   if (memberships === null || memberships.length === 0) {

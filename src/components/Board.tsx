@@ -16,9 +16,10 @@ import { TaskStats } from './TaskStats';
 
 interface BoardProps {
   projectId: number;
+  canDelete: boolean;
 }
 
-export function Board({ projectId }: BoardProps) {
+export function Board({ projectId, canDelete }: BoardProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -107,6 +108,7 @@ export function Board({ projectId }: BoardProps) {
                   <TaskCard
                     key={task.id}
                     task={task}
+                    canDelete={canDelete}
                     onStatusChange={handleStatusChange}
                     onDelete={handleDeleteTask}
                   />

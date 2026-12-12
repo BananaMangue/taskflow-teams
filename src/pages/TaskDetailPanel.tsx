@@ -20,7 +20,7 @@ interface PanelShellProps {
 
 function PanelShell({ closeTo, children }: PanelShellProps) {
   return (
-    <div className="fixed inset-0 z-10 flex justify-end bg-slate-900/30">
+    <div className="fixed inset-0 z-10 flex justify-end bg-black/40">
       <Link to={closeTo} aria-label="Fermer le panneau" className="flex-1" />
       <aside className="w-full max-w-md overflow-y-auto bg-white p-6 shadow-xl">
         <Link to={closeTo} className="text-sm text-indigo-600 hover:underline">

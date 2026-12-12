@@ -50,3 +50,8 @@ export interface TaskComment {
 export interface CommentWithUser extends TaskComment {
   user: PublicUser;
 }
+
+export interface AuthResponse {
+  accessToken: string;
+  user: PublicUser;
+}

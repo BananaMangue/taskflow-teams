@@ -1,3 +1,5 @@
+import { getAccessToken } from './session';
+
 const BASE_URL = import.meta.env.VITE_API_URL;
 
 export class HttpError extends Error {
@@ -18,6 +20,13 @@ export function isNotFound(error: unknown): boolean {
   return error instanceof HttpError && error.status === 404;
 }
 
+// Set by AuthProvider: called when the API rejects our token (401)
+let unauthorizedHandler: (() => void) | null = null;
+
+export function setUnauthorizedHandler(handler: (() => void) | null): void {
+  unauthorizedHandler = handler;
+}
+
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   body?: unknown;
@@ -36,12 +45,17 @@ async function readErrorMessage(response: Response): Promise<string> {
 
 export async function http<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { method = 'GET', body, signal } = options;
+  const token = getAccessToken();
+
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (token !== null) headers['Authorization'] = `Bearer ${token}`;
 
   let response: Response;
   try {
     response = await fetch(`${BASE_URL}${path}`, {
       method,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers,
       body: body === undefined ? undefined : JSON.stringify(body),
       signal,
     });
@@ -51,6 +65,8 @@ export async function http<T>(path: string, options: RequestOptions = {}): Promi
   }
 
   if (!response.ok) {
+    // A 401 while we were sending a token means it is expired or invalid
+    if (response.status === 401 && token !== null) unauthorizedHandler?.();
     throw new HttpError(response.status, await readErrorMessage(response));
   }
   return (await response.json()) as T;
